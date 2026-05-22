@@ -393,8 +393,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-zinc-400">
           <span>&copy; {new Date().getFullYear()} Excel Diff Engine. Open Source MIT License.</span>
           <div className="flex items-center gap-6">
-            <span>Powered by Next.js Standalone</span>
-            <span>Created with Antigravity</span>
+            <span>Powered by Next.js</span>
+            <span>Created by Carls Dale Escalo</span>
           </div>
         </div>
       </footer>
