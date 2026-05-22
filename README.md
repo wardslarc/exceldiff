@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📊 Excel Diff Engine
 
-## Getting Started
+A premium, modern monolithic web application built on **Next.js 16 (App Router)** and **Tailwind CSS v4** that allows users to upload two Excel spreadsheets (.xlsx, .xls), compare them row-by-row, and visually map differences in real-time.
 
-First, run the development server:
+---
 
+## ✨ Features
+
+- **Double File Upload**: Elegant drag-and-drop workspace with size details and upload indicators.
+- **Client-Side Parsing**: Metadata (worksheets list & column headers) is resolved instantly in the browser using SheetJS asynchronously, keeping API calls fast and lightweight.
+- **Robust Alignment Engine**:
+  - **Sequential Alignment**: Standard comparison strictly matching row indices.
+  - **Key-Based Alignment**: Uses a unique column key (e.g. `ID`, `Email`, `SKU`) to track row-drifts, insertions, and deletions regardless of sheet ordering.
+- **Cell-Level Highlights**:
+  - 🟢 **Added Rows**: Highlighted in soft emerald with index mapping.
+  - 🔴 **Removed Rows**: Highlighted in soft rose with strikethroughs.
+  - 🟡 **Modified Rows**: Highlighted in amber, showing precise inline field comparisons (`Old Value` vs `New Value`).
+- **Dashboard Summary Card**: Interactive KPIs showing counts of added, removed, and modified rows with micro-animations.
+- **Paginated Grid View**: Search query filters and items-per-page controls supporting large spreadsheet datasets cleanly.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology | Rationale |
+| :--- | :--- | :--- |
+| **Framework** | Next.js 16 (App Router) | Monolithic serverless routes, SSR/hydration, native edge scaling. |
+| **Styling** | Tailwind CSS v4 | Curated glassmorphism, responsive grids, and customized transitions. |
+| **Excel Parser** | `xlsx` (SheetJS) | Native client & server array buffers with no local disk `/tmp` writes. |
+| **Language** | TypeScript 5 | Strict compiler checks, type safety, and typed diff payloads. |
+| **Hosting** | Vercel | Monolithic deployment with configured serverless execution paths. |
+
+---
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+Ensure you have **Node.js 20+** installed.
+
+### 2. Install Dependencies
+Install all package dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Run Development Server
+Start the local server:
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Build for Production
+Verify typescript compliance and build the production bundle:
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ☁️ Vercel Deployment
 
-To learn more about Next.js, take a look at the following resources:
+This project is fully optimized out-of-the-box for **Vercel** serverless deployment. 
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Serverless Optimization
+A custom `vercel.json` file is defined at the repository root to configure resource scaling:
+- **Serverless Timeout**: Set `maxDuration: 30` seconds to support parsing larger files.
+- **Memory Allocation**: Configured to `1024` MB memory buffer for optimal execution speeds.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```json
+{
+  "functions": {
+    "app/api/compare/route.ts": {
+      "maxDuration": 30,
+      "memory": 1024
+    }
+  }
+}
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📂 Documentation Directory
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For deep technical plans, design details, and architecture diagrams, check our local documentation:
+- [docs/plan.md](file://docs/plan.md) — High-Level System Architecture and design specifications.
+- [docs/implementation_plan.md](file://docs/implementation_plan.md) — Phased development checklist and dependency layers.
+- [docs/walkthrough.md](file://docs/walkthrough.md) — Full execution journey and compilation success validations.
+
+---
+
+## 📄 License
+This project is licensed under the MIT License.
